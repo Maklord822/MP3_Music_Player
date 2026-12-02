@@ -44,9 +44,3 @@ private:
 
 };
 
-int main() {
-   
-    cout <<"test test test" << endl;
-    
-    return 0;
-}
