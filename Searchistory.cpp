@@ -15,7 +15,7 @@ public:
         cout<<"no search history"<<endl;
         return;
     }
-    S.dispaly();
+    S.display();
 
     }
 
