@@ -3,12 +3,12 @@
 
 using namespace std;
 class Song {
-private:
-    string title;
+    public:
+     string title;
     string artist;
     int ID ;
     int number_of_times_played;
-    public:
+
     Song(){
         title = "";
         artist = "";

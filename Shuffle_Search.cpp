@@ -4,6 +4,7 @@
 #include "Users.cpp"
 #include "BT.cpp"
 #include "DLL.cpp"
+#include "BST.cpp"
 
 using namespace std;
 
@@ -51,6 +52,15 @@ if(t==1) {
 
 }
 
-void search() {
+void search(vector<Song> &list, string key, int type) {
     
+BST<Song> bst;
+bst.insert(list);
+
+// type = 0 : song name
+// type = 1 : artist name
+
+cout<<"--- Results ---"<<endl;
+bst.DepthFirstPrint(0,key,type);
+
 }

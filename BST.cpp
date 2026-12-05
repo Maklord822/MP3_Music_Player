@@ -3,6 +3,7 @@
 #include <sstream>
 #include <iostream>
 #include <vector>
+#include <algorithm>
 #include "TreeNode.cpp"
 #include "NodeQueueList.cpp"
 
@@ -14,24 +15,26 @@ class BST {
 
 private:
   TreeNode<T> * root;
+  TreeNode<T>* build(const vector<T>& v, int low, int high); 
     int height(TreeNode<T>* node);
      int drawNode(TreeNode<T>* node, int row, int& column, vector<string>& lines);
      void clearer(TreeNode<T>* node);
-     void printInorder(TreeNode<T>* node);
+     void printInorder(TreeNode<T>* node, string key, int type);
      void printPreorder(TreeNode<T>* node);
      void printPostorder(TreeNode<T>* node);
      bool isBalancedCheck(TreeNode<T>* node);
 
 public:
   BST();
-  void insert(T value);
+  void insert(const vector<T>& playlist);
+  //void insert(T value);
   void remove(T value);
   TreeNode<T> * search(T value);
   bool exists(T value);
   void clear();
   bool isEmpty();
   void BreadFirstPrint();
-  void DepthFirstPrint(int order);
+  void DepthFirstPrint(int order, string key, int type);
   int getHeight();
   int getLevel(T value);
   bool isBalanced();
@@ -46,34 +49,57 @@ BST<T>::BST() {
 }
 
 template <typename T>
-void BST<T>::insert(T value) {
+TreeNode<T>* BST<T>::build(const vector<T>& v, int low, int high) {
+    if (low > high) return nullptr;
 
- if (isEmpty()) {root = new TreeNode<T>(value); return;}
+    int mid = low + (high - low) / 2;
+    TreeNode<T>* node = new TreeNode<T>(v[mid]);
 
- TreeNode<T>* counterNode = root;
-while (true) {
-    if (value == counterNode->value) {
-        break;                                   
-    } else if (value < counterNode->value) {
-        if (counterNode->left == 0) {
-            TreeNode<T>* newNode = new TreeNode<T>(value);
-            counterNode->left = newNode;        
-            break;
-        } else {
-            counterNode = counterNode->left;
-        }
-    } else {
-        if (counterNode->right == 0) {
-            TreeNode<T>* newNode = new TreeNode<T>(value);
-            counterNode->right = newNode;       
-            break;
-        } else {
-            counterNode = counterNode->right;
-        }
-    }
+    node->left  = build(v, low, mid - 1);
+    node->right = build(v, mid + 1, high);
+
+    return node;
 }
 
+template <typename T>
+void BST<T>::insert(const vector<T>& playlist) {
+    if (playlist.empty()) return;
+
+    vector<T> sorted = playlist;          
+    sort(sorted.begin(), sorted.end());
+
+    root = build(sorted, 0, static_cast<int>(sorted.size()) - 1);
 }
+
+// template <typename T>
+// void BST<T>::insert(T value) {
+
+//  if (isEmpty()) {root = new TreeNode<T>(value); return;}
+
+//  TreeNode<T>* counterNode = root;
+// while (true) {
+//     if (value == counterNode->value) {
+//         break;                                   
+//     } else if (value < counterNode->value) {
+//         if (counterNode->left == 0) {
+//             TreeNode<T>* newNode = new TreeNode<T>(value);
+//             counterNode->left = newNode;        
+//             break;
+//         } else {
+//             counterNode = counterNode->left;
+//         }
+//     } else {
+//         if (counterNode->right == 0) {
+//             TreeNode<T>* newNode = new TreeNode<T>(value);
+//             counterNode->right = newNode;       
+//             break;
+//         } else {
+//             counterNode = counterNode->right;
+//         }
+//     }
+// }
+
+// }
 
 template <typename T>
 bool BST<T>::isEmpty() {
@@ -277,37 +303,59 @@ cout<<endl;
 }
 
 template <typename T>
-void BST<T>::DepthFirstPrint(int order) {
+void BST<T>::DepthFirstPrint(int order, string key, int type) {
 
-    cout<<"[ ";
+  //  cout<<"[ ";
 
     if (order==0) {
-      printInorder(root);
+      printInorder(root, key, type);
     } else if (order==1) {
         printPreorder(root);
     } else if (order==2) {
         printPostorder(root);
     } else {
-        cout<<" ]";
+   //     cout<<" ]";
         cout<<endl;
         return;
     }
 
-    cout<<" ]";
+   // cout<<" ]";
     cout<<endl;
 
 }
 
 
 template <typename T>
-void BST<T>::printInorder(TreeNode<T>* node) {
+void BST<T>::printInorder(TreeNode<T>* node, string key, int type) {
 
   if (node==nullptr) {
     return;
   }
 
  printInorder(node->left);
- cout<<node->value<<" ";
+
+if (type==0) {
+
+    string title = node->value.title;
+
+     bool contains = title.find(key) != std::string::npos;
+
+   if (contains) {
+    cout << node->value.title << " (" << node->value.ID << ") "<<endl;
+}
+} else if (type==1) {
+
+     string artist = node->value.artist;
+
+     bool contains = artist.find(key) != std::string::npos;
+
+   if (contains) {
+    cout << node->value.title << " (" << node->value.ID << ") "<<endl;
+}
+
+}
+
+// cout<<node->value<<" ";
  printInorder(node->right);
 
 }
