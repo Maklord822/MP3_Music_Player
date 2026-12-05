@@ -1,10 +1,8 @@
 #pragma once
-
 #include <iostream>
 #include <vector>
 #include "songclass.cpp"
 #include "Stack.cpp"
-
 using namespace std;
 
 class RecentlyPlayed
@@ -18,8 +16,6 @@ public:
     {
         history.push(song);
     }
-
-
     void showLastPlayed()
     {
         if (history.isempty())
@@ -32,7 +28,6 @@ public:
 
         song.displaySong();
     }
-
 
     void showRecentlyPlayed()
     {
@@ -66,7 +61,6 @@ public:
     }
 };
 
-
 inline void playSong(vector<Song>& library,int id,RecentlyPlayed& recent)
 {
     for (int i = 0; i < library.size(); i++)
@@ -79,7 +73,6 @@ inline void playSong(vector<Song>& library,int id,RecentlyPlayed& recent)
 
             cout << "Playing: "
                  << library[i].getTitle() << endl;
-
             return;
         }
     }
