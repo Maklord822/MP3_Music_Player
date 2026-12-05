@@ -336,21 +336,21 @@ void BST<T>::printInorder(TreeNode<T>* node, string key, int type) {
 
 if (type==0) {
 
-    string title = node->value.title;
+    string title = node->value.getTitle();
 
      bool contains = title.find(key) != std::string::npos;
 
    if (contains) {
-    cout << node->value.title << " (" << node->value.ID << ") "<<endl;
+    cout << node->value.getTitle() << " (" << node->value.getID() << ") "<<endl;
 }
 } else if (type==1) {
 
-     string artist = node->value.artist;
+     string artist = node->value.getArtist();
 
      bool contains = artist.find(key) != std::string::npos;
 
    if (contains) {
-    cout << node->value.title << " (" << node->value.ID << ") "<<endl;
+    cout << node->value.Title() << " (" << node->value.getID() << ") "<<endl;
 }
 
 }
