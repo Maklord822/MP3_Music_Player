@@ -68,7 +68,6 @@ public:
 
 
 inline void playSong(vector<Song>& library,int id,RecentlyPlayed& recent)
-
 {
     for (int i = 0; i < library.size(); i++)
     {
