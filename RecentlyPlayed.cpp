@@ -13,10 +13,12 @@ private:
     Stack<Song> history;
 
 public:
+
     void addPlayedSong(Song song)
     {
         history.push(song);
     }
+
 
     void showLastPlayed()
     {
@@ -26,9 +28,11 @@ public:
             return;
         }
 
-        cout << "Last played song: "
-             << history.peek() << endl;
+        Song song = history.peek();
+
+        song.displaySong();
     }
+
 
     void showRecentlyPlayed()
     {
@@ -38,10 +42,30 @@ public:
             return;
         }
 
+        Stack<Song> temp;
+
         cout << "Recently played songs:" << endl;
-        history.display();
+
+        while (!history.isempty())
+        {
+            Song song = history.peek();
+
+            song.displaySong();
+
+            temp.push(song);
+
+            history.pop();
+        }
+
+        while (!temp.isempty())
+        {
+            history.push(temp.peek());
+
+            temp.pop();
+        }
     }
 };
+
 
 inline void playSong(vector<Song>& library,
                      int id,
