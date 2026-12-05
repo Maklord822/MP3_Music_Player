@@ -3,12 +3,12 @@
 
 using namespace std;
 class Song {
-    public:
-     string title;
+private:
+    string title;
     string artist;
     int ID ;
     int number_of_times_played;
-
+    public:
     Song(){
         title = "";
         artist = "";
@@ -20,6 +20,25 @@ class Song {
         artist = a;
         ID = id;
         number_of_times_played = n;
+    }
+    int getID(){
+        return ID;
+    }
+    int getNumberOfTimesPlayed(){
+        return number_of_times_played;
+    }
+    string getTitle(){
+        return title;
+    }
+    string getArtist(){
+        return artist;
+    }
+    void checkSong(){
+        if(title == "" && artist == "" && ID == 0 && number_of_times_played == 0){
+            cout << "Song is empty." << endl;
+        }else{
+            cout << "Song is not empty." << endl;
+        }
     }
     void deleteSong(){
         title = "";
@@ -34,7 +53,7 @@ class Song {
         cout << "ID: " << ID << endl;
         cout << "Number of times played: " << number_of_times_played << endl;
     }
-    void editSong(string t = Song().title, string a = Song().artist, int id = Song().ID, int n = Song().number_of_times_played){
+    void editSong(string t = "", string a = "", int id = 0, int n = 0){
         title = t;
         artist = a;
         ID = id;
