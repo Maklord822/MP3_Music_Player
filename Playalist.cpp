@@ -1,0 +1,157 @@
+// Playlist.cpp.cpp : This file contains the 'main' function. Program execution begins and ends there.
+//
+
+#pragma once
+#include <iostream>
+#include <string>
+#include "songclass.cpp"
+#include "DLinkedNode.cpp"
+#include "DLL.cpp"
+
+using namespace std;
+
+
+class Playlist {
+
+private:
+    string playlistName;
+    DLL<Song> songs;
+
+public:
+
+
+    Playlist(string name = "") {
+        playlistName = name;
+    }
+
+    void setName(string name) {
+        playlistName = name;
+    }
+
+    string getName() {
+        return playlistName;
+    }
+
+    bool isEmpty() {
+        return songs.size() == 0;
+    }
+
+
+    void addSong(Song s, int position) {
+
+        if (position < 1 || position > songs.size() + 1) {
+            cout << "Invalid position." << endl;
+            return;
+        }
+
+        if (position == 1) {
+            songs.addToHead(s);
+        }
+        else if (position == songs.size() + 1) {
+            songs.addToTail(s);
+        }
+        else {
+            songs.addToMiddle(s, position - 1);
+        }
+
+        cout << "Song successfully added" << endl;
+    }
+
+
+    void addSong(Song s) {
+        addSong(s, songs.size() + 1);
+    }
+
+
+    void deleteSong(int position) {
+
+        if (isEmpty()) {
+            cout << "The playlist is empty" << endl;
+            return;
+        }
+
+        if (position < 1 || position > songs.size()) {
+            cout << "Invalid position." << endl;
+            return;
+        }
+
+        if (position == 1) {
+            songs.deleteFromHead();
+        }
+        else if (position == songs.size()) {
+            songs.deleteFromTail();
+        }
+        else {
+            songs.deleteFromMiddle(position - 1);
+        }
+
+        cout << "Song deleted successfully" << endl;
+    }
+
+
+    void deleteSongByID(int id) {
+
+        if (isEmpty()) {
+            cout << "The playlist is empty" << endl;
+            return;
+        }
+
+        for (int i = 0; i < songs.size(); i++) {
+
+            Song s = songs.get(i);
+
+            if (s.getID() == id) {
+                deleteSong(i + 1);
+                return;
+            }
+        }
+
+        cout << "Song doesn't exist" << endl;
+    }
+
+
+    void displayPlaylist() {
+
+        cout << "Playlist Name: " << playlistName << endl;
+
+        if (isEmpty()) {
+            cout << "The playlist is empty" << endl;
+            return;
+        }
+
+        for (int i = 0; i < songs.size(); i++) {
+
+            Song s = songs.get(i);
+
+            cout << "------------------" << endl;
+            s.displaySong();
+        }
+    }
+
+
+    void showTotalSongs() {
+        cout << "Total Songs: " << songs.size() << endl;
+    }
+
+
+    int getTotalSongs() {
+        return songs.size();
+    }
+
+
+    DLL<Song>& getSongs() {
+        return songs;
+    }
+
+};
+
+// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
+// Debug program: F5 or Debug > Start Debugging menu
+
+// Tips for Getting Started: 
+//   1. Use the Solution Explorer window to add/manage files
+//   2. Use the Team Explorer window to connect to source control
+//   3. Use the Output window to see build output and other messages
+//   4. Use the Error List window to view errors
+//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
+//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
