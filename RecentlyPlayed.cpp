@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 #include <vector>
-#include "songclass.cpp"
+#include "songclass2.cpp"
 #include "Stack.cpp"
 using namespace std;
 

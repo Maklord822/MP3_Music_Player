@@ -4,7 +4,7 @@
 #pragma once
 #include <iostream>
 #include <string>
-#include "songclass.cpp"
+#include "songclass2.cpp"
 #include "DLinkedNode.cpp"
 #include "DLL.cpp"
 
