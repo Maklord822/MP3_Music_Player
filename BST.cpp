@@ -350,7 +350,7 @@ if (type==0) {
      bool contains = artist.find(key) != std::string::npos;
 
    if (contains) {
-    cout << node->value.Title() << " (" << node->value.getID() << ") "<<endl;
+    cout << node->value.getTitle() << " (" << node->value.getID() << ") "<<endl;
 }
 
 }
