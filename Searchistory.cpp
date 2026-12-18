@@ -18,7 +18,17 @@ public:
     S.display();
 
     }
-
+void clearhistory(){
+if (S.isempty()){
+    cout<<"search history is already empty"<<endl;
+    return;
+}
+    
+    while(!S.isempty())
+        {
+            S.pop();
+        }
+    cout<<"search history cleared"<<endl;
 
 };
 
