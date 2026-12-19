@@ -142,6 +142,30 @@ public:
     DLL<Song>& getSongs() {
         return songs;
     }
+void removeDuplicateSongs() {
+
+    if (isEmpty()) {
+        cout << "The playlist is empty." << endl;
+        return;
+    }
+    int removed = 0;
+    for (int i = 0; i < songs.size(); i++) {
+        Song current = songs.get(i);
+        for (int j = i + 1; j < songs.size(); j++) {
+            Song next = songs.get(j);
+            if (current.getID() == next.getID()) {
+                deleteSong(j + 1);
+                j--;
+                removed++;
+            }
+        }
+    }
+
+    if (removed == 0)
+        cout << "No duplicate songs found" << endl;
+    else
+        cout << removed << " duplicate songs removed" << endl;
+}
 
 };
 
