@@ -128,19 +128,26 @@ void deleteLibrarySong() {
 void libraryMenu() {
     int choice = -1;
     while (choice != 0) {
+        bool isAdmin = (user == "admin");
+
         cout << endl;
         cout << "--- Library ---" << endl;
-        cout << "1. Add song" << endl;
         cout << "2. Show all songs" << endl;
-        cout << "3. Edit song" << endl;
-        cout << "4. Delete song" << endl;
+        if (isAdmin) {
+            cout << "1. Add song" << endl;
+            cout << "3. Edit song" << endl;
+            cout << "4. Delete song" << endl;
+        }
         cout << "0. Back" << endl;
         cout << "Choice: ";
         choice = readInt();
-        if (choice == 1) {
-            addNewSong();
-        } else if (choice == 2) {
+
+        if (choice == 2) {
             showLibrary();
+        } else if (!isAdmin && (choice == 1 || choice == 3 || choice == 4)) {
+            cout << "Only the admin can do that." << endl;
+        } else if (choice == 1) {
+            addNewSong();
         } else if (choice == 3) {
             editLibrarySong();
         } else if (choice == 4) {
