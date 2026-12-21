@@ -142,6 +142,45 @@ public:
     DLL<Song>& getSongs() {
         return songs;
     }
+
+        bool hasSong(int id) {
+        for (int i = 0; i < songs.size(); i++) {
+            Song s = songs.get(i);
+            if (s.getID() == id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // replaces every copy of this song (same ID) with the new version
+    void updateSong(Song updated) {
+        for (int i = 0; i < songs.size(); i++) {
+            Song s = songs.get(i);
+            if (s.getID() != updated.getID()) {
+                continue;
+            }
+
+            // remove the old copy
+            if (i == 0) {
+                songs.deleteFromHead();
+            } else if (i == songs.size() - 1) {
+                songs.deleteFromTail();
+            } else {
+                songs.deleteFromMiddle(i);
+            }
+
+            // insert the new one at the same place
+            if (i == 0) {
+                songs.addToHead(updated);
+            } else if (i == songs.size()) {
+                songs.addToTail(updated);
+            } else {
+                songs.addToMiddle(updated, i);
+            }
+        }
+    }
+
 void removeDuplicateSongs() {
 
     if (isEmpty()) {

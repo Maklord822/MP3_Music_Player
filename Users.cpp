@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include <vector>
@@ -5,8 +6,8 @@
 
 using namespace std;
 
-extern vector<string> users {"admin"};
-extern string user = "";
+vector<string> users {"admin"};
+string user = "";
 
 bool registerUser(string name) {
 

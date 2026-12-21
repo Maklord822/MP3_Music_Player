@@ -1,3 +1,4 @@
+#pragma once 
 #include <iostream>
 #include <string>
 
@@ -66,5 +67,24 @@ private:
         number_of_times_played = n;
         cout << "Song edited successfully." << endl;
     }
+
+ // new: lets you write cout << song
+    friend ostream& operator<<(ostream& out, const Song& s) {
+        out << s.title;
+        return out;
+    }
+
+    // new: lets sort() compare two songs
+    friend bool operator<(const Song& a, const Song& b) {
+        return a.title < b.title;
+    }
+
+    friend bool operator==(const Song& a, const Song& b) {
+    return a.title == b.title;
+}
+
+friend bool operator>(const Song& a, const Song& b) {
+    return b < a;
+}
 
 };

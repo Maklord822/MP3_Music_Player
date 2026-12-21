@@ -3,9 +3,9 @@
 #include "songclass2.cpp"
 #include "Users.cpp"
 #include "BT.cpp"
+#include "DLinkedNode.cpp"
 #include "DLL.cpp"
 #include "BST.cpp"
-#include "DLinkedNode.cpp"
 
 using namespace std;
 
@@ -28,6 +28,7 @@ if (!(cin >> t)) {
     cout << "Wrong order!" << endl;
     return;
 }
+cin.ignore(1000, '\n');
 
 if (!(t==1||t==2||t==3)) {
     cout<<"Wrong order!";

@@ -30,5 +30,6 @@ if (S.isempty()){
         }
     cout<<"search history cleared"<<endl;
 
+}
 };
 

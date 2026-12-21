@@ -19,14 +19,12 @@ private:
      void printInorder(TreeNode<T>* node);
      void printPreorder(TreeNode<T>* node);
      void printPostorder(TreeNode<T>* node);
-    int drawNode(TreeNode<T>* node, int row, int& column, vector<string>& lines);
 public:
      BT();
   void insert(const vector<T>& playlist);
   void clear();
   bool isEmpty();
   void DepthFirstPrint(int order);
-   void printTree();
      int getHeight();
   ~BT();
 };
@@ -186,70 +184,6 @@ if (node->left==nullptr&&node->right==nullptr) {
 }
 
 }
-
-
-
-
-// puts a character at a given position, padding the line with spaces if needed
-inline void placeChar(string& line, int pos, char c) {
-    if ((int)line.length() <= pos) line.resize(pos + 1, ' ');
-    line[pos] = c;
-}
-
-template <typename T>
-void BT<T>::printTree() {
-
-    if (isEmpty()) {
-        cout << "[ ]" << endl;
-        return;
-    }
-
-    // each level needs a line for values and a line for branches
-    vector<string> lines(2 * getHeight() + 1);
-    int column = 0;
-
-    drawNode(root, 0, column, lines);
-
-    for (const string& line : lines) cout << line << endl;
-}
-
-// draws the subtree and returns the column of this node's middle
-template <typename T>
-int BT<T>::drawNode(TreeNode<T>* node, int row, int& column, vector<string>& lines) {
-
-    if (node == nullptr) return -1;
-
-    // 1. left subtree first, so it takes the columns on the left
-    int leftPos = drawNode(node->left, row + 2, column, lines);
-
-    // 2. this node
-    stringstream ss;
-    ss << node->value;
-    string text = ss.str();
-
-    int start = column;
-    int end = start + text.length();
-
-    lines[row].resize(start, ' ');
-    lines[row] += text;
-    column = end + 1;
-
-    // 3. right subtree
-    int rightPos = drawNode(node->right, row + 2, column, lines);
-
-    // 4. branches
-    if (leftPos != -1) {
-        for (int i = leftPos + 2; i < start; i++) placeChar(lines[row], i, '_');
-        placeChar(lines[row + 1], leftPos + 1, '/');
-    }
-    if (rightPos != -1) {
-        for (int i = end; i < rightPos - 1; i++) placeChar(lines[row], i, '_');
-        placeChar(lines[row + 1], rightPos - 1, '\\');
-    }
-
-    return start + text.length() / 2;
-}
-
 
 template <typename T>
 BT<T>::~BT() {
